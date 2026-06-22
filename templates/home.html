@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+
+{% block title %} Home {% endblock %}
+
+{% block content %}
+    <h3>Movie & Anime Watch Status Management System</h3>
+
+    <p>
+        This system manages movies and anime that users want to watch,
+        are watching, or have already watched.
+    </p>
+
+    <div class="row mt-4">
+        <div class="col-md-4">
+            <div class="card text-center">
+                <div class="card-body">
+                    <h5>Want to Watch</h5>
+                    <p class="display-6">15</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card text-center">
+                <div class="card-body">
+                    <h5>Watching</h5>
+                    <p class="display-6">3</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card text-center">
+                <div class="card-body">
+                    <h5>Watched</h5>
+                    <p class="display-6">42</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <br>
+
+    <a class="btn btn-primary" href="{% url 'watch:work_list' %}">
+        Work List
+    </a>
+{% endblock %}

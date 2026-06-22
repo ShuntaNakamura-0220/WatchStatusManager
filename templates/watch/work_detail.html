@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+
+{% block title %} Work Detail {% endblock %}
+
+{% block content %}
+    <h3>Work Detail</h3>
+
+    <div class="card">
+        <div class="card-body">
+            <h4>Frieren</h4>
+
+            <p>Category: Anime</p>
+            <p>Status: Watching</p>
+            <p>Rating: -</p>
+
+            <h5>Watch History</h5>
+            <ul>
+                <li>2026/05/01</li>
+                <li>2026/05/08</li>
+            </ul>
+
+            <a class="btn btn-primary" href="#">Edit</a>
+            <a class="btn btn-secondary" href="{% url 'watch:work_list' %}">
+                Back to List
+            </a>
+        </div>
+    </div>
+{% endblock %}

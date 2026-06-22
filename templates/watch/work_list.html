@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+
+{% block title %} Work List {% endblock %}
+
+{% block content %}
+    <h3>Work List</h3>
+
+    <div class="mb-3">
+        <input type="text" placeholder="Search title" class="form-control">
+    </div>
+
+    <table class="table table-bordered">
+        <thead>
+            <tr>
+                <th>Title</th>
+                <th>Category</th>
+                <th>Status</th>
+                <th>Rating</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            <tr>
+                <td>
+                    <a href="{% url 'watch:work_detail' 1 %}">
+                        Frieren
+                    </a>
+                </td>
+                <td>Anime</td>
+                <td>Watching</td>
+                <td>-</td>
+            </tr>
+
+            <tr>
+                <td>Interstellar</td>
+                <td>Movie</td>
+                <td>Watched</td>
+                <td>5</td>
+            </tr>
+
+            <tr>
+                <td>One Piece</td>
+                <td>Anime</td>
+                <td>Want to Watch</td>
+                <td>-</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <a class="btn btn-secondary" href="{% url 'home' %}">Home</a>
+{% endblock %}
