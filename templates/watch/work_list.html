@@ -3,49 +3,139 @@
 {% block title %} Work List {% endblock %}
 
 {% block content %}
-    <h3>Work List</h3>
+    <br>
+    <div class="container">
 
-    <div class="mb-3">
-        <input type="text" placeholder="Search title" class="form-control">
+        <!-- Content -->
+        <h3>Work List</h3>
+
+        <br>
+
+        <div class="row align-items-center">
+            <div class="col-md-5">
+                <input type="text" placeholder="Search title" class="form-control">
+            </div>
+
+            <div class="col-md-2">
+                <select class="form-select">
+                    <option>All Status</option>
+                    <option>Want to Watch</option>
+                    <option>Watching</option>
+                    <option>Watched</option>
+                </select>
+            </div>
+
+            <div class="col-md-2">
+                <select class="form-select">
+                    <option>All Categories</option>
+                    <option>Anime</option>
+                    <option>Movie</option>
+                </select>
+            </div>
+
+            <div class="col-md-3 text-end">
+                <a id="add_work_link" class="btn btn-primary" href="#">
+                    + Add Work
+                </a>
+            </div>
+        </div>
+
+        <br>
+
+        <table class="table table-striped table-bordered">
+            <thead>
+                <tr>
+                    <th style="width:30%;">Title</th>
+                    <th style="width:15%;">Category</th>
+                    <th style="width:20%;">Status</th>
+                    <th style="width:10%;">Rating</th>
+                    <th style="width:25%;">Operation</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                <tr>
+                    <td>
+                        <a href="{% url 'watch:work_detail' 1 %}">
+                            One Piece
+                        </a>
+                    </td>
+                    <td>Anime</td>
+                    <td>Watching</td>
+                    <td>5</td>
+                    <td>
+                        <a class="btn btn-sm btn-outline-secondary" href="#">
+                            Edit
+                        </a>
+                        <a class="btn btn-sm btn-outline-danger" href="#">
+                            Delete
+                        </a>
+                    </td>
+                </tr>
+
+                <tr>
+                    <td>
+                        <a href="{% url 'watch:work_detail' 1 %}">
+                            Attack on Titan
+                        </a>
+                    </td>
+                    <td>Anime</td>
+                    <td>Watched</td>
+                    <td>5</td>
+                    <td>
+                        <a class="btn btn-sm btn-outline-secondary" href="#">
+                            Edit
+                        </a>
+                        <a class="btn btn-sm btn-outline-danger" href="#">
+                            Delete
+                        </a>
+                    </td>
+                </tr>
+
+                <tr>
+                    <td>
+                        <a href="{% url 'watch:work_detail' 1 %}">
+                            Kingdom
+                        </a>
+                    </td>
+                    <td>Anime</td>
+                    <td>Want to Watch</td>
+                    <td>-</td>
+                    <td>
+                        <a class="btn btn-sm btn-outline-secondary" href="#">
+                            Edit
+                        </a>
+                        <a class="btn btn-sm btn-outline-danger" href="#">
+                            Delete
+                        </a>
+                    </td>
+                </tr>
+
+                <tr>
+                    <td>
+                        <a href="{% url 'watch:work_detail' 1 %}">
+                            Harry Potter
+                        </a>
+                    </td>
+                    <td>Movie</td>
+                    <td>Watched</td>
+                    <td>5</td>
+                    <td>
+                        <a class="btn btn-sm btn-outline-secondary" href="#">
+                            Edit
+                        </a>
+                        <a class="btn btn-sm btn-outline-danger" href="#">
+                            Delete
+                        </a>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+
+        <br>
+
+        <a class="btn btn-secondary" href="{% url 'home' %}">
+            Back to Home
+        </a>
     </div>
-
-    <table class="table table-bordered">
-        <thead>
-            <tr>
-                <th>Title</th>
-                <th>Category</th>
-                <th>Status</th>
-                <th>Rating</th>
-            </tr>
-        </thead>
-
-        <tbody>
-            <tr>
-                <td>
-                    <a href="{% url 'watch:work_detail' 1 %}">
-                        Frieren
-                    </a>
-                </td>
-                <td>Anime</td>
-                <td>Watching</td>
-                <td>-</td>
-            </tr>
-
-            <tr>
-                <td>Interstellar</td>
-                <td>Movie</td>
-                <td>Watched</td>
-                <td>5</td>
-            </tr>
-
-            <tr>
-                <td>One Piece</td>
-                <td>Anime</td>
-                <td>Want to Watch</td>
-                <td>-</td>
-            </tr>
-        </tbody>
-    </table>
-
-    <a class="btn btn-secondary" href="{% url 'home' %}">Home</a>
 {% endblock %}

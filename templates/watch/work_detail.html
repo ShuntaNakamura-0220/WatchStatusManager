@@ -3,26 +3,73 @@
 {% block title %} Work Detail {% endblock %}
 
 {% block content %}
-    <h3>Work Detail</h3>
+    <br>
+    <div class="container">
 
-    <div class="card">
-        <div class="card-body">
-            <h4>Frieren</h4>
+        <!-- Content -->
+        <h3>Work Detail</h3>
 
-            <p>Category: Anime</p>
-            <p>Status: Watching</p>
-            <p>Rating: -</p>
+        <div class="card">
+            <div class="card-body">
 
-            <h5>Watch History</h5>
-            <ul>
-                <li>2026/05/01</li>
-                <li>2026/05/08</li>
-            </ul>
+                <h4>One Piece</h4>
 
-            <a class="btn btn-primary" href="#">Edit</a>
-            <a class="btn btn-secondary" href="{% url 'watch:work_list' %}">
-                Back to List
-            </a>
+                <hr>
+
+                <table class="table">
+                    <tr>
+                        <th style="width:25%;">Category</th>
+                        <td>Anime</td>
+                    </tr>
+
+                    <tr>
+                        <th>Status</th>
+                        <td>Watching</td>
+                    </tr>
+
+                    <tr>
+                        <th>Rating</th>
+                        <td>5 / 5</td>
+                    </tr>
+
+                    <tr>
+                        <th>Favorite</th>
+                        <td>Yes</td>
+                    </tr>
+
+                    <tr>
+                        <th>Memo</th>
+                        <td>
+                            Great story and characters.
+                        </td>
+                    </tr>
+                </table>
+
+                <h5>Watch History</h5>
+
+                <ul>
+                    <li>2026/06/01</li>
+                    <li>2026/06/08</li>
+                    <li>2026/06/15</li>
+                </ul>
+
+                <br>
+
+                <a class="btn btn-primary" href="#">
+                    Edit
+                </a>
+
+                <a class="btn btn-danger" href="#">
+                    Delete
+                </a>
+
+                <a class="btn btn-secondary"
+                   href="{% url 'watch:work_list' %}">
+                    Back to Work List
+                </a>
+
+            </div>
         </div>
+
     </div>
 {% endblock %}

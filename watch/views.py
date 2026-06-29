@@ -14,3 +14,15 @@ def work_list(request):
 
 def work_detail(request, work_id):
     return render(request, 'watch/work_detail.html')
+
+
+def want_list(request):
+    return render(request, 'watch/work_list.html')
+
+
+def watching_list(request):
+    return render(request, 'watch/work_list.html')
+
+
+def watched_list(request):
+    return render(request, 'watch/work_list.html')

@@ -6,5 +6,8 @@ app_name = 'watch'
 
 urlpatterns = [
     path('works/', views.work_list, name='work_list'),
+    path('works/want/', views.want_list, name='want_list'),
+    path('works/watching/', views.watching_list, name='watching_list'),
+    path('works/watched/', views.watched_list, name='watched_list'),
     path('works/<int:work_id>/', views.work_detail, name='work_detail'),
 ]
