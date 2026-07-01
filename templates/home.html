@@ -80,7 +80,7 @@
                 <th>Rating</th>
             </tr>
 
-            {% for work in recent_work %}
+            {% for work in recent_works %}
                 <tr>
                     <td>
                         <a href="{% url 'watch:work_detail' work.id %}">
@@ -96,6 +96,10 @@
                             -
                         {% endif %}
                     </td>
+                </tr>
+            {% empty %}
+                <tr>
+                    <td colspan="4">No Work Found</td>>
                 </tr>
             {% endfor %}
         </table>
