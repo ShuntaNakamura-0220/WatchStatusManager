@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+
+{% block title %} Add Work {% endblock %}
+
+{% block content %}
+    <br>
+    <div class="container">
+
+        <!-- Content -->
+        <h3>Add Work</h3>
+
+        <br>
+
+        <form action="" method="post">
+            {% csrf_token %}
+
+            <div class="mb-3">
+                <label>{{ form.title.label }}</label>
+                {{ form.title }}
+            </div>
+
+            <div class="mb-3">
+                <label>{{ form.category.label }}</label>
+                {{ form.category }}
+            </div>
+
+            <div class="mb-3">
+                <label>{{ form.status.label }}</label>
+                {{ form.status }}
+            </div>
+
+            <div class="mb-3">
+                <label>{{ form.rating.label }}</label>
+                {{ form.rating }}
+            </div>
+
+            <input type="submit" value="Save" class="btn btn-primary">
+
+            <a class="btn btn-secondary" href="{% url 'watch:work_list' %}">
+                Back to Work List
+            </a>
+        </form>
+
+    </div>
+{% endblock %}

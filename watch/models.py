@@ -6,7 +6,7 @@ class Category(models.Model):
 
     class Meta:
         verbose_name = 'Category Table'
-        verbose_name_plural = 'Category Table'
+        verbose_name_plural = 'Category'
         db_table = 'category'
 
     name = models.CharField(
@@ -23,13 +23,23 @@ class Work(models.Model):
 
     class Meta:
         verbose_name = 'Work Table'
-        verbose_name_plural = 'Work Table'
+        verbose_name_plural = 'Work'
         db_table = 'work'
 
     STATUS_CHOICES = (
+        ('', '---------'),
         ('want', 'Want to Watch'),
         ('watching', 'Watching'),
         ('watched', 'Watched'),
+    )
+
+    RATING_CHOICES = (
+        ('', '---------'),
+        (1, '1'),
+        (2, '2'),
+        (3, '3'),
+        (4, '4'),
+        (5, '5'),
     )
 
     title = models.CharField(
@@ -47,11 +57,11 @@ class Work(models.Model):
         verbose_name='Status',
         max_length=20,
         choices=STATUS_CHOICES,
-        default='want'
     )
 
     rating = models.IntegerField(
         verbose_name='Rating',
+        choices=RATING_CHOICES,
         blank=True,
         null=True
     )
@@ -65,7 +75,7 @@ class WatchRecord(models.Model):
 
     class Meta:
         verbose_name = 'Watch Record Table'
-        verbose_name_plural = 'Watch Record Table'
+        verbose_name_plural = 'Watch Record'
         db_table = 'watch_record'
 
     work = models.ForeignKey(
