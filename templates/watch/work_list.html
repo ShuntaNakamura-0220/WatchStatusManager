@@ -7,7 +7,7 @@
     <div class="container">
 
         <!-- Content -->
-        <h3>Work List</h3>
+        <h3>{{page_title}}</h3>
 
         <br>
 
@@ -54,81 +54,36 @@
             </thead>
 
             <tbody>
-                <tr>
-                    <td>
-                        <a href="{% url 'watch:work_detail' 1 %}">
-                            One Piece
-                        </a>
-                    </td>
-                    <td>Anime</td>
-                    <td>Watching</td>
-                    <td>5</td>
-                    <td>
-                        <a class="btn btn-sm btn-outline-secondary" href="#">
-                            Edit
-                        </a>
-                        <a class="btn btn-sm btn-outline-danger" href="#">
-                            Delete
-                        </a>
-                    </td>
-                </tr>
-
-                <tr>
-                    <td>
-                        <a href="{% url 'watch:work_detail' 1 %}">
-                            Attack on Titan
-                        </a>
-                    </td>
-                    <td>Anime</td>
-                    <td>Watched</td>
-                    <td>5</td>
-                    <td>
-                        <a class="btn btn-sm btn-outline-secondary" href="#">
-                            Edit
-                        </a>
-                        <a class="btn btn-sm btn-outline-danger" href="#">
-                            Delete
-                        </a>
-                    </td>
-                </tr>
-
-                <tr>
-                    <td>
-                        <a href="{% url 'watch:work_detail' 1 %}">
-                            Kingdom
-                        </a>
-                    </td>
-                    <td>Anime</td>
-                    <td>Want to Watch</td>
-                    <td>-</td>
-                    <td>
-                        <a class="btn btn-sm btn-outline-secondary" href="#">
-                            Edit
-                        </a>
-                        <a class="btn btn-sm btn-outline-danger" href="#">
-                            Delete
-                        </a>
-                    </td>
-                </tr>
-
-                <tr>
-                    <td>
-                        <a href="{% url 'watch:work_detail' 1 %}">
-                            Harry Potter
-                        </a>
-                    </td>
-                    <td>Movie</td>
-                    <td>Watched</td>
-                    <td>5</td>
-                    <td>
-                        <a class="btn btn-sm btn-outline-secondary" href="#">
-                            Edit
-                        </a>
-                        <a class="btn btn-sm btn-outline-danger" href="#">
-                            Delete
-                        </a>
-                    </td>
-                </tr>
+                {% for work in works %}
+                    <tr>
+                        <td>
+                            <a href="{% url 'watch:work_detail' work.id %}">
+                                {{work.title}}
+                            </a>
+                        </td>
+                        <td>{{work.category}}</td>
+                        <td>{{work.get_status_display}}</td>
+                        <td>
+                            {% if work.rating %}
+                                {{work.rating}}
+                            {% else %}
+                                -
+                            {% endif %}
+                        </td>
+                        <td>
+                            <a class="btn btn-sm btn-outline-secondary" href="#">
+                                Edit
+                            </a>
+                            <a class="btn btn-sm btn-outline-danger" href="#">
+                                Delete
+                            </a>
+                        </td>
+                    </tr>
+                {% empty %}
+                    <tr>
+                        <td colspan="5">No work Found</td>
+                    </tr>
+                {% endfor %}
             </tbody>
         </table>
 

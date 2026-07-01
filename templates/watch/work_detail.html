@@ -12,35 +12,29 @@
         <div class="card">
             <div class="card-body">
 
-                <h4>One Piece</h4>
+                <h4>{{work.title}}</h4>
 
                 <hr>
 
                 <table class="table">
                     <tr>
                         <th style="width:25%;">Category</th>
-                        <td>Anime</td>
+                        <td>{{work.category}}</td>
                     </tr>
 
                     <tr>
                         <th>Status</th>
-                        <td>Watching</td>
+                        <td>{{work.get_status_display}}</td>
                     </tr>
 
                     <tr>
                         <th>Rating</th>
-                        <td>5 / 5</td>
-                    </tr>
-
-                    <tr>
-                        <th>Favorite</th>
-                        <td>Yes</td>
-                    </tr>
-
-                    <tr>
-                        <th>Memo</th>
                         <td>
-                            Great story and characters.
+                            {% if work.rating %}
+                                {{work.rating}} / 5
+                            {% else %}
+                                -
+                            {% endif %}
                         </td>
                     </tr>
                 </table>
@@ -48,9 +42,11 @@
                 <h5>Watch History</h5>
 
                 <ul>
-                    <li>2026/06/01</li>
-                    <li>2026/06/08</li>
-                    <li>2026/06/15</li>
+                    {% for record in watch_records %}
+                        <li>{{record.watched_date}}</li>
+                    {% empty %}
+                        <li>No Watch Record</li>
+                    {% endfor %}
                 </ul>
 
                 <br>
@@ -63,8 +59,7 @@
                     Delete
                 </a>
 
-                <a class="btn btn-secondary"
-                   href="{% url 'watch:work_list' %}">
+                <a class="btn btn-secondary" href="{% url 'watch:work_list' %}">
                     Back to Work List
                 </a>
 

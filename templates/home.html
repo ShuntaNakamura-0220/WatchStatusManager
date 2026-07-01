@@ -29,7 +29,7 @@
                 <div class="card text-center">
                     <div class="card-body">
                         <h5>Want to Watch</h5>
-                        <p class="display-6">15</p>
+                        <p class="display-6">{{want_count}}</p>
                         <p>works</p>
                         <a class="btn btn-outline-primary"
                            href="{% url 'watch:want_list' %}">
@@ -43,7 +43,7 @@
                 <div class="card text-center">
                     <div class="card-body">
                         <h5>Watching</h5>
-                        <p class="display-6">3</p>
+                        <p class="display-6">{{watching_count}}</p>
                         <p>works</p>
                         <a class="btn btn-outline-primary"
                            href="{% url 'watch:watching_list' %}">
@@ -57,7 +57,7 @@
                 <div class="card text-center">
                     <div class="card-body">
                         <h5>Watched</h5>
-                        <p class="display-6">42</p>
+                        <p class="display-6">{{watched_count}}</p>
                         <p>works</p>
                         <a class="btn btn-outline-primary"
                            href="{% url 'watch:watched_list' %}">
@@ -79,24 +79,25 @@
                 <th>Status</th>
                 <th>Rating</th>
             </tr>
-            <tr>
-                <td>One Piece</td>
-                <td>Anime</td>
-                <td>Watching</td>
-                <td>5</td>
-            </tr>
-            <tr>
-                <td>Kingdom</td>
-                <td>Anime</td>
-                <td>Want to Watch</td>
-                <td>-</td>
-            </tr>
-            <tr>
-                <td>Harry Potter</td>
-                <td>Movie</td>
-                <td>Watched</td>
-                <td>5</td>
-            </tr>
+
+            {% for work in recent_work %}
+                <tr>
+                    <td>
+                        <a href="{% url 'watch:work_detail' work.id %}">
+                            {{work.title}}
+                        </a>
+                    </td>
+                    <td>{{work.category}}</td>
+                    <td>{{work.get_status_display}}</td>
+                    <td>
+                        {% if work.rating %}
+                            {{work.rating}}
+                        {% else %}
+                            -
+                        {% endif %}
+                    </td>
+                </tr>
+            {% endfor %}
         </table>
 
         <br>
