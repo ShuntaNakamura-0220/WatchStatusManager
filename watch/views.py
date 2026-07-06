@@ -86,3 +86,10 @@ class WorkCreateView(generic.CreateView):
     form_class = WorkForm
     template_name = 'watch/work_form.html'
     success_url = reverse_lazy('watch:work_list')
+
+
+class WorkUpdateView(generic.UpdateView):
+    model = Work
+    form_class = WorkForm
+    template_name = 'watch/work_form.html'
+    success_url = reverse_lazy('watch:work_list')
