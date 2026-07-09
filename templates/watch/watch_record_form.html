@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+
+{% block title %} Add Watch Record {% endblock %}
+
+{% block content %}
+    <br>
+    <div class="container">
+
+        <!-- Content -->
+        <h3>Add Watch Record</h3>
+
+        <br>
+
+        <form action="" method="post">
+            {% csrf_token %}
+
+            <div class="mb-3">
+                <label>{{ form.watched_date.label }}</label>
+                {{ form.watched_date }}
+            </div>
+
+            <input type="submit" value="Save" class="btn btn-primary">
+
+            <a class="btn btn-secondary" href="{% url 'watch:work_detail' view.kwargs.work_id %}">
+                Back to Work Detail
+            </a>
+        </form>
+
+    </div>
+{% endblock %}

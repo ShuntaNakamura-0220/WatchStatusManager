@@ -49,7 +49,11 @@
                     {% endfor %}
                 </ul>
 
-                <br>
+               <div class="mb-3">
+                    <a class="btn btn-outline-primary" href="{% url 'watch:create_watch_record' work.id %}">
+                        + Add Watch Record
+                    </a>
+               </div>
 
                 <a class="btn btn-primary" href="{% url 'watch:edit_work' work.id %}">
                     Edit

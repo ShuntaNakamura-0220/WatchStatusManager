@@ -5,8 +5,8 @@ from django.shortcuts import render, get_object_or_404, redirect
 from django.urls import reverse_lazy
 from django.views import generic
 
-from .models import Work, Category
-from .forms import WorkForm
+from .models import Work, Category, WatchRecord
+from .forms import WorkForm, WatchRecordForm
 
 
 def home(request):
@@ -126,3 +126,17 @@ class WorkDeleteView(generic.DeleteView):
         self.object = Work.objects.get(pk=kwargs['pk'])
         self.object.delete()
         return redirect('watch:work_list')
+
+
+class WatchRecordCreateView(generic.CreateView):
+    model = WatchRecord
+    form_class = WatchRecordForm
+    template_name = 'watch/watch_record_form.html'
+
+    def form_valid(self, form):
+        work = get_object_or_404(Work, pk=self.kwargs['work_id'])
+        self.object = form.save(commit=False)
+        self.object.work = work
+        self.object.save()
+
+        return redirect('watch:work_detail', work_id=work.id)

@@ -1,6 +1,6 @@
 from django import forms
 
-from .models import Work, Category
+from .models import Work, Category, WatchRecord
 
 
 class WorkForm(forms.ModelForm):
@@ -37,4 +37,23 @@ class WorkForm(forms.ModelForm):
         coerce=int,
         empty_value=None,
         widget=forms.Select(attrs={'class': 'form-select'}),
+    )
+
+
+class WatchRecordForm(forms.ModelForm):
+
+    class Meta:
+        model = WatchRecord
+        fields = ['watched_date']
+
+    watched_date = forms.DateField(
+        label='Watched Date',
+        required=True,
+        input_formats=['%Y-%m-%d'],
+        widget=forms.DateInput(
+            attrs={
+                'class': 'form-control',
+                'type': 'date',
+            }
+        ),
     )
