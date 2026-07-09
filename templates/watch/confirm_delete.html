@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+
+{% block title %} Delete Confirmation {% endblock %}
+
+{% block content %}
+    <br>
+    <div class="container">
+
+        <h3>{{ page_title }}</h3>
+
+        <div class="card">
+            <div class="card-body">
+                <p>{{ message }}</p>
+
+                <p>
+                    <strong>{{ target_name }}</strong>
+                </p>
+
+                <form action="" method="post">
+                    {% csrf_token %}
+
+                    <input type="submit" value="Delete" class="btn btn-danger">
+
+                    <a class="btn btn-secondary" href="{{ cancel_url }}">
+                        Cancel
+                    </a>
+                </form>
+            </div>
+        </div>
+
+    </div>
+{% endblock %}

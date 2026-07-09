@@ -119,13 +119,16 @@ class WorkUpdateView(generic.UpdateView):
 
 class WorkDeleteView(generic.DeleteView):
     model = Work
+    template_name = 'watch/confirm_delete.html'
     success_url = reverse_lazy('watch:work_list')
-    object = None
 
-    def get(self, request, *args, **kwargs):
-        self.object = Work.objects.get(pk=kwargs['pk'])
-        self.object.delete()
-        return redirect('watch:work_list')
+    def get_context_data(self, **kwargs):
+        context = super().get_context_data(**kwargs)
+        context['page_title'] = 'Delete Work'
+        context['message'] = 'Are you sure you want to delete this work?'
+        context['target_name'] = self.object.title
+        context['cancel_url'] = reverse_lazy('watch:work_detail', kwargs={'work_id': self.object.id})
+        return context
 
 
 
@@ -145,10 +148,15 @@ class WatchRecordCreateView(generic.CreateView):
 
 class WatchRecordDeleteView(generic.DeleteView):
     model = WatchRecord
+    template_name = 'watch/confirm_delete.html'
 
-    def get(self, request, *args, **kwargs):
-        self.object = WatchRecord.objects.get(pk=kwargs['pk'])
-        work_id = self.object.work.id
-        self.object.delete()
+    def get_success_url(self):
+        return reverse_lazy('watch:work_detail', kwargs={'work_id': self.object.work.id})
 
-        return redirect('watch:work_detail', work_id=work_id)
+    def get_context_data(self, **kwargs):
+        context = super().get_context_data(**kwargs)
+        context['page_title'] = 'Delete Watch Record'
+        context['message'] = 'Are you sure you want to delete this watch record?'
+        context['target_name'] = (self.object.work.title + ' - ' + self.object.watched_date.strftime('%Y/%m/%d'))
+        context['cancel_url'] = reverse_lazy('watch:work_detail', kwargs={'work_id': self.object.work.id})
+        return context
