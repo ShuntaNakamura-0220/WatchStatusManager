@@ -11,33 +11,49 @@
 
         <br>
 
-        <div class="row align-items-center">
-            <div class="col-md-5">
-                <input type="text" placeholder="Search title" class="form-control">
-            </div>
+        <form action="{% url 'watch:work_list' %}" method="get">
+            <div class="row g-2 align-items-center">
+                <div class="col-md-4">
+                    <input type="text" name="query" placeholder="Search title" class="form-control" value="{{ query|default:'' }}">
+                </div>
 
-            <div class="col-md-2">
-                <select class="form-select">
-                    <option>All Status</option>
-                    <option>Want to Watch</option>
-                    <option>Watching</option>
-                    <option>Watched</option>
-                </select>
-            </div>
+                <div class="col-md-3">
+                    <select name="status" class="form-select">
+                        <option value="">All Status</option>
 
-            <div class="col-md-2">
-                <select class="form-select">
-                    <option>All Categories</option>
-                    <option>Anime</option>
-                    <option>Movie</option>
-                </select>
-            </div>
+                        <option value="want" {% if selected_status == 'want' %}selected{% endif %}>
+                            Want to Watch
+                        </option>
+                        <option value="watching" {% if selected_status == 'watching' %}selected{% endif %}>
+                            Watching
+                        </option>
+                        <option value="watched" {% if selected_status == 'watched' %}selected{% endif %}>
+                            Watched
+                        </option>
+                    </select>
+                </div>
 
-            <div class="col-md-3 text-end">
-                <a id="add_work_link" class="btn btn-primary" href="{% url 'watch:create_work' %}">
-                    + Add Work
-                </a>
+                <div class="col-md-3">
+                    <select name="category" class="form-select">
+                        <option value="">All Categories</option>
+                        {% for category in categories %}
+                            <option value="{{ category.id }}" {% if selected_category == category.id_str %}selected{% endif %}>
+                                {{ category.name }}
+                            </option>
+                        {% endfor%}
+                    </select>
+                </div>
+
+                <div class="col-md-1 d-grid">
+                    <input type="submit" value="Search" class="btn btn-outline-primary">
+                </div>
             </div>
+        </form>
+
+        <div class="text-end mt-3">
+            <a id="add_work_link" class="btn btn-primary" href="{% url 'watch:create_work' %}">
+                + Add Work
+            </a>
         </div>
 
         <br>

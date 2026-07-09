@@ -5,7 +5,7 @@ from django.shortcuts import render, get_object_or_404, redirect
 from django.urls import reverse_lazy
 from django.views import generic
 
-from .models import Work
+from .models import Work, Category
 from .forms import WorkForm
 
 
@@ -28,9 +28,31 @@ def home(request):
 def work_list(request):
     works = Work.objects.all().order_by('id')
 
+    query = request.GET.get('query')
+    status = request.GET.get('status')
+    category = request.GET.get('category')
+
+    if query:
+        works = works.filter(title__icontains=query)
+
+    if status:
+        works = works.filter(status=status)
+
+    if category:
+        works = works.filter(category_id=category)
+
+    categories = Category.objects.all()
+
+    for category_obj in categories:
+        category_obj.id_str = str(category_obj.id)
+
     context = {
         'works': works,
         'page_title': 'All Works',
+        'categories': categories,
+        'query': query,
+        'selected_status': status,
+        'selected_category': category,
     }
 
     return render(request, 'watch/work_list.html', context)
