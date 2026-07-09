@@ -7,26 +7,26 @@
     <div class="container">
 
         <!-- Content -->
-        <h3>Watch Status Manager</h3>
+        <h3>Dashboard</h3>
         <p>
             Manage movies and anime you want to watch, are watching, or have already watched.
         </p>
 
-        <a id="add_work_link" class="btn btn-success me-2" href="{% url 'watch:create_work' %}">
-            + Add Work
-        </a>
+        <div class="mb-4">
+            <a id="add_work_link" class="btn btn-success me-2" href="{% url 'watch:create_work' %}">
+                + Add Work
+            </a>
 
-        <a id="work_list_link_top" class="btn btn-primary" href="{% url 'watch:work_list' %}">
-            View All Works
-        </a>
-
-        <br>
+            <a id="work_list_link_top" class="btn btn-primary" href="{% url 'watch:work_list' %}">
+                View All Works
+            </a>
+        </div>
 
         <h4>Watch Status Summary</h4>
 
         <div class="row">
             <div class="col-md-4">
-                <div class="card text-center">
+                <div class="card text-center status-card want-card">
                     <div class="card-body">
                         <h5>Want to Watch</h5>
                         <p class="display-6">{{want_count}}</p>
@@ -40,7 +40,7 @@
             </div>
 
             <div class="col-md-4">
-                <div class="card text-center">
+                <div class="card text-center status-card watching-card">
                     <div class="card-body">
                         <h5>Watching</h5>
                         <p class="display-6">{{watching_count}}</p>
@@ -54,7 +54,7 @@
             </div>
 
             <div class="col-md-4">
-                <div class="card text-center">
+                <div class="card text-center status-card watched-card">
                     <div class="card-body">
                         <h5>Watched</h5>
                         <p class="display-6">{{watched_count}}</p>
