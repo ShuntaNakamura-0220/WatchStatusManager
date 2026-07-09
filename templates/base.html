@@ -23,12 +23,14 @@
 
     <body>
         {% block header %}
-        <div class="align-items-center bg-white border-bottom">
-            <h5>
-              <a href="{% url 'home' %}">
-                WatchStatusManager
-              </a>
-            </h5>
+        <div class="bg-white border-bottom py-2 mb-3">
+            <div class="container">
+                <h5 class="mb-0">
+                    <a class="header-title text-dark" href="{% url 'home' %}">
+                        WatchStatusManager
+                    </a>
+                </h5>
+            </div>
         </div>
         {% endblock %}
 
