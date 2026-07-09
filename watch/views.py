@@ -128,6 +128,7 @@ class WorkDeleteView(generic.DeleteView):
         return redirect('watch:work_list')
 
 
+
 class WatchRecordCreateView(generic.CreateView):
     model = WatchRecord
     form_class = WatchRecordForm
@@ -140,3 +141,14 @@ class WatchRecordCreateView(generic.CreateView):
         self.object.save()
 
         return redirect('watch:work_detail', work_id=work.id)
+
+
+class WatchRecordDeleteView(generic.DeleteView):
+    model = WatchRecord
+
+    def get(self, request, *args, **kwargs):
+        self.object = WatchRecord.objects.get(pk=kwargs['pk'])
+        work_id = self.object.work.id
+        self.object.delete()
+
+        return redirect('watch:work_detail', work_id=work_id)

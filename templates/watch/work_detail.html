@@ -43,7 +43,12 @@
 
                 <ul>
                     {% for record in watch_records %}
-                        <li>{{record.watched_date}}</li>
+                        <li>
+                            {{record.watched_date}}
+                            <a class="btn btn-sm btn-outline-danger" href="{% url 'watch:delete_watch_record' record.id %}">
+                                Delete
+                            </a>
+                        </li>
                     {% empty %}
                         <li>No Watch Record</li>
                     {% endfor %}
