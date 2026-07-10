@@ -4,6 +4,7 @@ from django.shortcuts import render
 from django.shortcuts import render, get_object_or_404, redirect
 from django.urls import reverse_lazy
 from django.views import generic
+from django.core.paginator import Paginator
 
 from .models import Work, Category, WatchRecord
 from .forms import WorkForm, WatchRecordForm
@@ -25,12 +26,10 @@ def home(request):
     return render(request, 'home.html', context)
 
 
-def work_list(request):
-    works = Work.objects.all().order_by('id')
-
-    query = request.GET.get('query')
-    status = request.GET.get('status')
-    category = request.GET.get('category')
+def get_work_list_context(request, works, page_title):
+    query = request.GET.get('query', '')
+    status = request.GET.get('status', '')
+    category = request.GET.get('category', '')
 
     if query:
         works = works.filter(title__icontains=query)
@@ -41,52 +40,64 @@ def work_list(request):
     if category:
         works = works.filter(category_id=category)
 
+    works = works.order_by('id')
+
     categories = Category.objects.all()
 
     for category_obj in categories:
         category_obj.id_str = str(category_obj.id)
 
-    context = {
-        'works': works,
-        'page_title': 'All Works',
+    paginator = Paginator(works, 5)
+    page_number = request.GET.get('page')
+    page_obj = paginator.get_page(page_number)
+
+    return {
+        'works': page_obj,
+        'page_obj': page_obj,
+        'page_title': page_title,
         'categories': categories,
         'query': query,
         'selected_status': status,
         'selected_category': category,
     }
 
+
+def work_list(request):
+    context = get_work_list_context(
+        request,
+        Work.objects.all(),
+        'All Works'
+    )
+
     return render(request, 'watch/work_list.html', context)
 
 
 def want_list(request):
-    works = Work.objects.filter(status='want').order_by('id')
-
-    context = {
-        'works': works,
-        'page_title': 'Want to Watch',
-    }
+    context = get_work_list_context(
+        request,
+        Work.objects.filter(status='want'),
+        'Want to Watch'
+    )
 
     return render(request, 'watch/work_list.html', context)
 
 
 def watching_list(request):
-    works = Work.objects.filter(status='watching').order_by('id')
-
-    context = {
-        'works': works,
-        'page_title': 'Watching',
-    }
+    context = get_work_list_context(
+        request,
+        Work.objects.filter(status='watching'),
+        'Watching'
+    )
 
     return render(request, 'watch/work_list.html', context)
 
 
 def watched_list(request):
-    works = Work.objects.filter(status='watched').order_by('id')
-
-    context = {
-        'works': works,
-        'page_title': 'Watched',
-    }
+    context = get_work_list_context(
+        request,
+        Work.objects.filter(status='watched'),
+        'Watched'
+    )
 
     return render(request, 'watch/work_list.html', context)
 
