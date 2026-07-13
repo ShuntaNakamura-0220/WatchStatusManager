@@ -1,13 +1,13 @@
-from django.shortcuts import render
-
 # Create your views here.
 from django.shortcuts import render, get_object_or_404, redirect
 from django.urls import reverse_lazy
 from django.views import generic
+from django.views.decorators.http import require_POST
 from django.core.paginator import Paginator
 
 from .models import Work, Category, WatchRecord
 from .forms import WorkForm, WatchRecordForm
+from .services import get_upcoming_movies
 
 
 def home(request):
@@ -16,14 +16,61 @@ def home(request):
     watched_count = Work.objects.filter(status='watched').count()
     recent_works = Work.objects.order_by('-id')[:3]
 
+    upcoming_movies = get_upcoming_movies(limit=20)
+
+    added_movie_titles = set(
+        Work.objects.filter(
+            category__name='Movie'
+        ).values_list(
+            'title',
+            flat=True
+        )
+    )
+
     context = {
         'want_count': want_count,
         'watching_count': watching_count,
         'watched_count': watched_count,
         'recent_works': recent_works,
+        'upcoming_movies': upcoming_movies,
+        'added_movie_titles': added_movie_titles,
     }
 
     return render(request, 'home.html', context)
+
+
+@require_POST
+def add_external_work(request):
+    title = request.POST.get('title', '').strip()
+    category_name = request.POST.get('category', '').strip()
+
+    allowed_categories = {
+        'Movie',
+        'Anime',
+        'Drama',
+    }
+
+    if not title:
+        return redirect('home')
+
+    if category_name not in allowed_categories:
+        return redirect('home')
+
+    category = get_object_or_404(
+        Category,
+        name=category_name,
+    )
+
+    Work.objects.get_or_create(
+        title=title,
+        category=category,
+        defaults={
+            'status': 'want',
+            'rating': None,
+        },
+    )
+
+    return redirect('home')
 
 
 def get_work_list_context(request, works, page_title):

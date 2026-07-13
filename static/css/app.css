@@ -122,3 +122,55 @@ a {
 .form-select {
     border-radius: 8px;
 }
+
+.release-card {
+    overflow: hidden;
+    transition: transform 0.2s ease,
+                box-shadow 0.2s ease;
+}
+
+.release-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 10px 24px rgba(0, 0, 0, 0.12);
+}
+
+.release-card .card-img-top {
+    width: 100%;
+    aspect-ratio: 2 / 3;
+    object-fit: cover;
+}
+
+.release-card .card-title {
+    min-height: 2.5rem;
+    font-weight: 700;
+}
+
+.release-scroll-container {
+    display: flex;
+    gap: 16px;
+    overflow-x: auto;
+    padding: 4px 4px 18px;
+    scroll-behavior: smooth;
+}
+
+.release-scroll-item {
+    flex: 0 0 250px;
+}
+
+.release-scroll-container::-webkit-scrollbar {
+    height: 8px;
+}
+
+.release-scroll-container::-webkit-scrollbar-track {
+    background: #e9edf5;
+    border-radius: 10px;
+}
+
+.release-scroll-container::-webkit-scrollbar-thumb {
+    background: #9aa8bd;
+    border-radius: 10px;
+}
+
+.release-scroll-container::-webkit-scrollbar-thumb:hover {
+    background: #718096;
+}

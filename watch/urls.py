@@ -6,6 +6,7 @@ app_name = 'watch'
 
 urlpatterns = [
     path('works/', views.work_list, name='work_list'),
+    path('works/external/add/', views.add_external_work, name='add_external_work'),
     path('works/create/', views.WorkCreateView.as_view(), name='create_work'),
     path('works/<int:pk>/edit/', views.WorkUpdateView.as_view(), name='edit_work'),
     path('memos_delete/<int:pk>', views.WorkDeleteView.as_view(), name='delete_work'),
