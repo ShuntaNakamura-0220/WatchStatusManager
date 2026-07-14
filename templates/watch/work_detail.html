@@ -64,11 +64,11 @@
                     Edit
                 </a>
 
-                <a class="btn btn-danger" href="{% url 'watch:delete_work' work.id %}">
+                <a class="btn btn-danger" href="{% url 'watch:delete_work' work.id %}?next={{ return_view_name|urlencode }}">
                     Delete
                 </a>
 
-                <a class="btn btn-secondary" href="{% url 'watch:work_list' %}">
+                <a class="btn btn-secondary" href="{{ return_url }}">
                     Back to Work List
                 </a>
 

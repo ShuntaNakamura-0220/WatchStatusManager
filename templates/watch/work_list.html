@@ -73,7 +73,7 @@
                 {% for work in works %}
                     <tr>
                         <td>
-                            <a href="{% url 'watch:work_detail' work.id %}">
+                            <a href="{% url 'watch:work_detail' work.id %}?next={{ return_view_name|urlencode }}">
                                 {{work.title}}
                             </a>
                         </td>
@@ -90,7 +90,7 @@
                             <a class="btn btn-sm btn-outline-secondary" href="{% url 'watch:edit_work' work.id %}">
                                 Edit
                             </a>
-                            <a class="btn btn-sm btn-outline-danger" href="{% url 'watch:delete_work' work.id %}">
+                            <a class="btn btn-sm btn-outline-danger" href="{% url 'watch:delete_work' work.id %}?next={{ return_view_name|urlencode }}">
                                 Delete
                             </a>
                         </td>

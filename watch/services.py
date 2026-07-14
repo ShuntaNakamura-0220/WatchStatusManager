@@ -1,5 +1,5 @@
-from typing import Any
 from datetime import date, datetime
+from typing import Any
 
 import requests
 from django.conf import settings
@@ -9,32 +9,24 @@ TMDB_BASE_URL = 'https://api.themoviedb.org/3'
 TMDB_IMAGE_BASE_URL = 'https://image.tmdb.org/t/p/w500'
 
 
-def get_upcoming_movies(limit: int = 20) -> list[dict[str, Any]]:
-    """
-    TMDBから公開予定の映画を取得する。
-    取得に失敗した場合は空のリストを返す。
-    """
-
-    if not settings.TMDB_ACCESS_TOKEN:
-        return []
-
-    url = f'{TMDB_BASE_URL}/movie/upcoming'
-
-    headers = {
+def _get_tmdb_headers():
+    return {
         'Authorization': f'Bearer {settings.TMDB_ACCESS_TOKEN}',
         'accept': 'application/json',
     }
 
-    params = {
-        'language': 'ja-JP',
-        'region': 'JP',
-        'page': 1,
-    }
+
+def _get_tmdb_releases(endpoint, params, title_fields, date_field, category, limit):
+
+    if not settings.TMDB_ACCESS_TOKEN:
+        return []
+
+    url = f'{TMDB_BASE_URL}{endpoint}'
 
     try:
         response = requests.get(
             url,
-            headers=headers,
+            headers=_get_tmdb_headers(),
             params=params,
             timeout=5,
         )
@@ -43,13 +35,12 @@ def get_upcoming_movies(limit: int = 20) -> list[dict[str, Any]]:
         print(f'TMDB request failed: {error}')
         return []
 
-    results = response.json().get('results', [])
-
     today = date.today()
-    upcoming_results = []
+    results = response.json().get('results', [])
+    releases = []
 
     for item in results:
-        release_date_text = item.get('release_date')
+        release_date_text = item.get(date_field)
 
         if not release_date_text:
             continue
@@ -57,37 +48,71 @@ def get_upcoming_movies(limit: int = 20) -> list[dict[str, Any]]:
         try:
             release_date = datetime.strptime(
                 release_date_text,
-                '%Y-%m-%d'
+                '%Y-%m-%d',
             ).date()
         except ValueError:
             continue
 
-        if release_date >= today:
-            upcoming_results.append(item)
+        if release_date < today:
+            continue
 
-    upcoming_results.sort(
-        key = lambda movie: movie.get('release_date') or '9999-12-31'
-    )
+        title = 'Unknown Title'
 
-    movies = []
+        for field in title_fields:
+            if item.get(field):
+                title = item[field]
+                break
 
-    for item in upcoming_results[:limit]:
         poster_path = item.get('poster_path')
 
-        movies.append({
+        releases.append({
             'external_id': item.get('id'),
-            'title': (
-                item.get('title')
-                or item.get('original_title')
-                or 'Unknown Title'
-            ),
-            'release_date': item.get('release_date') or '',
+            'title': title,
+            'release_date': release_date_text,
             'poster_url': (
                 f'{TMDB_IMAGE_BASE_URL}{poster_path}'
                 if poster_path
                 else ''
             ),
-            'category': 'Movie',
+            'category': category,
         })
 
-    return movies
+    releases.sort(
+        key=lambda release: release['release_date']
+    )
+
+    return releases[:limit]
+
+
+def get_upcoming_movies(limit):
+    return _get_tmdb_releases(
+        endpoint='/movie/upcoming',
+        params={
+            'language': 'ja-JP',
+            'region': 'JP',
+            'page': 1,
+        },
+        title_fields=('title', 'original_title'),
+        date_field='release_date',
+        category='Movie',
+        limit=limit,
+    )
+
+
+def get_upcoming_dramas(limit):
+    return _get_tmdb_releases(
+        endpoint='/discover/tv',
+        params={
+            'language': 'ja-JP',
+            'page': 1,
+            'sort_by': 'first_air_date.asc',
+            'with_original_language': 'ja',
+            'with_genres': '18',
+            'first_air_date.gte': date.today().strftime('%Y-%m-%d'),
+            'include_adult': 'false',
+        },
+        title_fields=('name', 'original_name'),
+        date_field='first_air_date',
+        category='Drama',
+        limit=limit,
+    )
