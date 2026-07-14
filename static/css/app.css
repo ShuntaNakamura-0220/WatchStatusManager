@@ -32,10 +32,16 @@ a {
     box-shadow: 0 3px 12px rgba(0, 0, 0, 0.08);
 }
 
+.card-body {
+    padding: 24px;
+}
+
 .status-card {
     min-height: 170px;
     cursor: pointer;
-    transition: transform 0.25s ease, box-shadow 0.25s ease;
+    transition:
+        transform 0.25s ease,
+        box-shadow 0.25s ease;
 }
 
 .status-card:hover {
@@ -57,10 +63,6 @@ a {
 
 .watched-card {
     border-top: 6px solid #22c55e;
-}
-
-.card-body {
-    padding: 24px;
 }
 
 .display-6 {
@@ -125,8 +127,9 @@ a {
 
 .release-card {
     overflow: hidden;
-    transition: transform 0.2s ease,
-                box-shadow 0.2s ease;
+    transition:
+        transform 0.2s ease,
+        box-shadow 0.2s ease;
 }
 
 .release-card:hover {
@@ -135,6 +138,7 @@ a {
 }
 
 .release-card .card-img-top {
+    display: block;
     width: 100%;
     aspect-ratio: 2 / 3;
     object-fit: cover;
@@ -145,16 +149,80 @@ a {
     font-weight: 700;
 }
 
+.poster-placeholder {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    aspect-ratio: 2 / 3;
+    padding: 20px;
+    background-color: #e9edf5;
+    color: #6c757d;
+    text-align: center;
+    font-weight: 700;
+}
+
+.detail-button {
+    background: #01b4e4;
+    color: #ffffff;
+    border: none;
+    border-radius: 8px;
+    font-weight: 600;
+    transition:
+        background-color 0.2s ease,
+        box-shadow 0.2s ease;
+}
+
+.detail-button:hover {
+    background: #0097c0;
+    color: #ffffff;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+}
+
+.add-watch-button {
+    background: #2563eb;
+    color: #ffffff;
+    border: none;
+    border-radius: 8px;
+    font-weight: 600;
+    transition:
+        background-color 0.2s ease,
+        box-shadow 0.2s ease;
+}
+
+.add-watch-button:hover {
+    background: #1d4ed8;
+    color: #ffffff;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+}
+
+.added-button {
+    background: #6b7280;
+    color: #ffffff;
+    border: none;
+    border-radius: 8px;
+    font-weight: 600;
+}
+
+.added-button:hover {
+    background: #6b7280;
+    color: #ffffff;
+}
+
 .release-scroll-container {
     display: flex;
+    flex-wrap: nowrap;
     gap: 16px;
     overflow-x: auto;
+    overflow-y: hidden;
     padding: 4px 4px 18px;
     scroll-behavior: smooth;
 }
 
 .release-scroll-item {
     flex: 0 0 250px;
+    width: 250px;
+    min-width: 250px;
 }
 
 .release-scroll-container::-webkit-scrollbar {

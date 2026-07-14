@@ -16,7 +16,7 @@ def _get_tmdb_headers():
     }
 
 
-def _get_tmdb_releases(endpoint, params, title_fields, date_field, category, limit):
+def _get_tmdb_releases(endpoint, params, title_fields, date_field, category, media_type, limit):
 
     if not settings.TMDB_ACCESS_TOKEN:
         return []
@@ -64,14 +64,20 @@ def _get_tmdb_releases(endpoint, params, title_fields, date_field, category, lim
                 break
 
         poster_path = item.get('poster_path')
+        external_id = item.get('id')
 
         releases.append({
-            'external_id': item.get('id'),
+            'external_id': external_id,
             'title': title,
             'release_date': release_date_text,
             'poster_url': (
                 f'{TMDB_IMAGE_BASE_URL}{poster_path}'
                 if poster_path
+                else ''
+            ),
+            'detail_url': (
+                f'https://www.themoviedb.org/{media_type}/{external_id}'
+                if external_id
                 else ''
             ),
             'category': category,
@@ -95,6 +101,7 @@ def get_upcoming_movies(limit):
         title_fields=('title', 'original_title'),
         date_field='release_date',
         category='Movie',
+        media_type='movie',
         limit=limit,
     )
 
@@ -114,5 +121,6 @@ def get_upcoming_dramas(limit):
         title_fields=('name', 'original_name'),
         date_field='first_air_date',
         category='Drama',
+        media_type='tv',
         limit=limit,
     )

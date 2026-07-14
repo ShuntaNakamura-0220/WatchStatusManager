@@ -104,9 +104,11 @@
                             <div class="card h-100 release-card">
 
                                 {% if movie.poster_url %}
-                                    <img src="{{ movie.poster_url }}"
-                                         class="card-img-top"
-                                         alt="{{ movie.title }}">
+                                    <img src="{{ movie.poster_url }}" class="card-img-top" alt="{{ movie.title }}">
+                                {% else %}
+                                    <div class="poster-placeholder">
+                                        <span>No Image Available</span>
+                                    </div>
                                 {% endif %}
 
                                 <div class="card-body d-flex flex-column">
@@ -126,8 +128,14 @@
                                         {% endif %}
                                     </p>
 
+                                    {% if movie.detail_url %}
+                                        <a href="{{ movie.detail_url }}" class="btn btn-outline-dark btn-sm w-100 mb-2 detail-button" target="_blank" rel="noopener noreferrer">
+                                            View Details
+                                        </a>
+                                    {% endif %}
+
                                     {% if movie.title in added_movie_titles %}
-                                        <button type="button" class="btn btn-secondary w-100 mt-auto" disabled>
+                                        <button type="button" class="btn w-100 added-button" disabled>
                                             Already Added
                                         </button>
                                     {% else %}
@@ -139,7 +147,7 @@
 
                                             <input type="hidden" name="category" value="Movie">
 
-                                            <button type="submit" class="btn btn-outline-primary w-100">
+                                            <button type="submit" class="btn w-100 add-watch-button">
                                                 + Want to Watch
                                             </button>
                                         </form>
@@ -161,9 +169,11 @@
                             <div class="card h-100 release-card">
 
                                 {% if drama.poster_url %}
-                                    <img src="{{ drama.poster_url }}"
-                                         class="card-img-top"
-                                         alt="{{ drama.title }}">
+                                    <img src="{{ drama.poster_url }}" class="card-img-top" alt="{{ drama.title }}">
+                                {% else %}
+                                    <div class="poster-placeholder">
+                                        <span>No Image Available</span>
+                                    </div>
                                 {% endif %}
 
                                 <div class="card-body d-flex flex-column">
@@ -183,8 +193,14 @@
                                         {% endif %}
                                     </p>
 
+                                    {% if drama.detail_url %}
+                                        <a href="{{ drama.detail_url }}" class="btn btn-outline-dark btn-sm w-100 mb-2 detail-button" target="_blank" rel="noopener noreferrer">
+                                            View Details
+                                        </a>
+                                    {% endif %}
+
                                     {% if drama.title in added_drama_titles %}
-                                        <button type="button" class="btn btn-secondary w-100 mt-auto" disabled>
+                                        <button type="button" class="btn w-100 added-button" disabled>
                                             Already Added
                                         </button>
                                     {% else %}
@@ -196,7 +212,7 @@
 
                                             <input type="hidden" name="category" value="Drama">
 
-                                            <button type="submit" class="btn btn-outline-primary w-100">
+                                            <button type="submit" class="btn w-100 add-watch-button">
                                                 + Want to Watch
                                             </button>
                                         </form>
